@@ -13,32 +13,33 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-
     try {
       const res = await API.post('/auth/login', { email, password });
 
-      // Save token in localStorage
-      localStorage.setItem('token', res.data.token);
+      // Save user info & token from backend
+      login({
+        token: res.data.token,
+        userId: res.data.userId,
+        username: res.data.username,
+        email: res.data.email,
+      });
 
-      // Save user in AuthContext
-      login({ username: res.data.username, email: res.data.email });
-
-      alert('Login successful!');
       navigate('/');
-    } catch (err) {
-      const errorMsg = err.response?.data?.error || err.message;
-      alert('Login failed: ' + errorMsg);
+    } catch (e) {
+      console.error(e.response?.data || e.message);
+      alert(e.response?.data?.error || 'Login failed');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
-      <h2>Login</h2>
+    <form onSubmit={handleSubmit} aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Login</h2>
       <input
         type="email"
         placeholder="Email"
+        autoComplete="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         required
@@ -46,6 +47,7 @@ const Login = () => {
       <input
         type="password"
         placeholder="Password"
+        autoComplete="current-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         required
@@ -53,6 +55,9 @@ const Login = () => {
       <button type="submit" disabled={loading}>
         {loading ? 'Logging in...' : 'Login'}
       </button>
+      <small style={{ textAlign: 'center', opacity: 0.8, marginTop: 8 }}>
+        Don’t have an account? <a href="/signup">Signup</a>
+      </small>
     </form>
   );
 };
