@@ -43,7 +43,7 @@ const Header = () => {
 
       {open && (
         <div className="nav-drawer" onClick={() => setOpen(false)}>
-          <Link to="/">Home</Link>
+          <Link to="http://localhost:3000/">Home</Link>
           <a href="#products">Shop</a>
           <a href="#testimonials">Reviews</a>
           {!user && <Link to="/login">Login</Link>}
