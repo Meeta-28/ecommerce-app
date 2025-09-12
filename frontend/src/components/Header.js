@@ -20,7 +20,7 @@ const Header = () => {
         </div>
 
         <nav className="nav" aria-label="Primary">
-          <Link to="http://localhost:3000/">Home</Link>
+          <Link to="/">Home</Link>
           <a href="#products">Shop</a>
           <a href="#testimonials">Reviews</a>
           {!user && <Link className="btn" to="/login">Login</Link>}
@@ -43,7 +43,7 @@ const Header = () => {
 
       {open && (
         <div className="nav-drawer" onClick={() => setOpen(false)}>
-          <Link to="http://localhost:3000/">Home</Link>
+          <Link to="/">Home</Link>
           <a href="#products">Shop</a>
           <a href="#testimonials">Reviews</a>
           {!user && <Link to="/login">Login</Link>}
