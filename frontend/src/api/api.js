@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'https://ecommerce-app-1-kxr3.onrender.com', 
+  baseURL: 'https://ecommerce-app-2-jrk4.onrender.com/api', 
 });
 
 export default API;
